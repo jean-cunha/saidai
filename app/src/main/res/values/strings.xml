@@ -3,6 +3,7 @@
     <string name="app_name">Saidaí</string>
     <string name="aba_hoje">Hoje</string>
     <string name="aba_momentos">Momentos</string>
+    <string name="aba_sites">Sites</string>
     <string name="aba_ajustes">Ajustes</string>
     <string name="voltar">Voltar</string>
     <string name="salvar">Salvar</string>
@@ -76,7 +77,29 @@
         <item>S</item><item>T</item><item>Q</item><item>Q</item><item>S</item><item>S</item><item>D</item>
     </string-array>
 
+    <!-- Sites -->
+    <string name="sites_titulo">Sites</string>
+    <string name="sites_texto">O filtro roda no próprio celular e vale para todos os navegadores. Desligar ou afrouxar custa um desafio.</string>
+    <string name="sites_ligar">Bloquear sites</string>
+    <string name="sites_ligado">Ligado. O ícone de chave no topo é a VPN local do Saidaí.</string>
+    <string name="sites_desligado">Desligado. Ao ligar, o Android pede para criar uma VPN. Ela não sai do aparelho.</string>
+    <string name="sites_parado">O filtro parou, e os sites estão abrindo.</string>
+    <string name="sites_religar">Ligar de novo</string>
+    <string name="sites_dns_privado">O DNS particular do celular está fixo em %1$s e passa por fora do filtro. Em Configurações, Conexões, Mais configurações de conexão, mude para Automático.</string>
+    <string name="sites_adultos">Conteúdo adulto</string>
+    <string name="sites_adultos_texto">Mais de 60 mil endereços, conferidos sem sair do celular.</string>
+    <string name="sites_dos_apps">Site do app bloqueado</string>
+    <string name="sites_dos_apps_texto">Com o Instagram ou o TikTok bloqueado, o site deles também não abre no navegador.</string>
+    <string name="sites_meus">Minha lista</string>
+    <string name="sites_campo">Endereço, como exemplo.com</string>
+    <string name="sites_adicionar">Bloquear</string>
+    <string name="sites_invalido">Escreva um endereço, como exemplo.com</string>
+    <string name="sites_tirar">Tirar %1$s da lista</string>
+    <string name="sites_limites">Um site já aberto pode continuar por alguns minutos. O filtro não funciona junto com outra VPN. Na tela de VPN do Android, não ligue "Bloquear conexões sem VPN": o celular ficaria sem internet.</string>
+
     <!-- Ajustes -->
+    <string name="linguagens_titulo">Problemas de programação</string>
+    <string name="linguagens_texto">Linguagens que podem aparecer nos desafios.</string>
     <string name="ajustes_titulo">Ajustes</string>
     <string name="permissoes">Permissões</string>
     <string name="perm_uso">Acesso ao uso</string>
@@ -93,9 +116,9 @@
     <string name="config_restrita_texto">O Android trava algumas permissões de apps instalados fora da Play Store. Abra as informações do app, toque no menu ⋮ e escolha \"Permitir configurações restritas\".</string>
     <string name="abrir_info">Abrir informações do app</string>
     <string name="furar_titulo">Para furar o bloqueio</string>
-    <string name="furar_texto">Cada desafio libera 5 minutos. São no máximo 3 por app a cada dia: esperar 2, 4 e 8 minutos, ou resolver 5, 10 e 15 contas. Enquanto houver app bloqueado, mudar as regras também exige um desafio.</string>
+    <string name="furar_texto">Cada desafio libera 5 minutos. São no máximo 3 por app a cada dia: esperar 2, 4 e 8 minutos, resolver 5, 10 e 15 contas ou 2, 3 e 4 problemas de programação, cada vez mais difíceis. Enquanto houver app bloqueado, mudar as regras também exige um desafio.</string>
     <string name="privacidade_titulo">Seus dados</string>
-    <string name="privacidade_texto">O histórico de uso fica só neste celular. O app não tem acesso à internet.</string>
+    <string name="privacidade_texto">O histórico de uso fica só neste celular. Com o bloqueio de sites ligado, o app usa a internet apenas para repassar ao DNS da sua rede as perguntas que não foram bloqueadas. Ele não guarda os sites que você visita.</string>
 
     <!-- Escolher app -->
     <string name="escolher_app">Vigiar outro app</string>
@@ -117,7 +140,7 @@
     <string name="desafio_titulo">Quer mesmo voltar?</string>
     <string name="desafio_texto">Cumpra um desafio para ganhar 5 minutos de %1$s.</string>
     <string name="desafio_ajustes_titulo">Mudar as regras agora?</string>
-    <string name="desafio_ajustes_texto">Há app bloqueado. Cumpra um desafio para mexer nas regras pelos próximos 5 minutos.</string>
+    <string name="desafio_ajustes_texto">Cumpra um desafio para mexer nas regras pelos próximos 5 minutos.</string>
     <string name="desafio_desistir">Deixar para lá</string>
     <string name="desafio_esperar">Esperar %1$s</string>
     <string name="desafio_contas">Resolver %1$d contas</string>
@@ -125,13 +148,27 @@
     <string name="desafio_progresso">Conta %1$d de %2$d</string>
     <string name="desafio_resposta">Resposta</string>
     <string name="desafio_conferir">Conferir</string>
+    <string name="desafio_problemas">Resolver %1$d problemas de programação</string>
+    <string name="problema_progresso">problema %1$d de %2$d</string>
+    <string name="problema_saida">O que este código mostra?</string>
+    <string name="problema_sql">O que esta consulta devolve?</string>
+    <string name="problema_completar">O que vai em ____ para o resultado ser \"%1$s\"?</string>
+    <string name="problema_certo">Certo!</string>
+    <string name="problema_errado">Não. A resposta é %1$s</string>
+    <string name="problema_proximo">Próximo</string>
+    <string name="problema_terminar">Terminar</string>
+    <string name="problema_leia">Próximo em %1$d s</string>
     <string name="desafio_errou">Não é isso. Tente esta outra.</string>
 
     <!-- Notificações -->
     <string name="canal_vigia">Vigilância ligada</string>
     <string name="canal_acabando">Tempo acabando</string>
-    <string name="vigia_atento">Saidaí está de olho</string>
-    <string name="vigia_restante">%1$s: restam %2$s</string>
-    <string name="vigia_sem_permissao">Vigilância parada: falta permissão</string>
-    <string name="aviso_acabando">Termine o que está fazendo.</string>
+    <string name="vigia_atento">De olho</string>
+    <string name="vigia_atento_texto">Avisa quando um app vigiado abrir.</string>
+    <string name="vigia_app">de %1$s</string>
+    <string name="vigia_sem_permissao">Parado</string>
+    <string name="vigia_sem_permissao_texto">Falta uma permissão. Toque para abrir o Saidaí e liberar em Ajustes.</string>
+    <string name="aviso_acabando">de %1$s. Termine o que está fazendo.</string>
+    <string name="filtro_caiu">Sites liberados</string>
+    <string name="filtro_caiu_texto">O bloqueio de sites foi desligado pelo Android ou por outra VPN. Toque para ligar de novo.</string>
 </resources>

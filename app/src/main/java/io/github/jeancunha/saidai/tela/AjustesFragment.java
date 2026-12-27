@@ -16,7 +16,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.chip.Chip;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 import io.github.jeancunha.saidai.R;
+import io.github.jeancunha.saidai.dados.Controle;
 import io.github.jeancunha.saidai.databinding.FragmentAjustesBinding;
 import io.github.jeancunha.saidai.databinding.ItemPermissaoBinding;
 import io.github.jeancunha.saidai.monitor.Permissoes;
@@ -37,7 +43,26 @@ public final class AjustesFragment extends Fragment {
         vista.info.setOnClickListener(v -> startActivity(new Intent(
                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 Uri.fromParts("package", requireContext().getPackageName(), null))));
+        listarLinguagens();
         return vista.getRoot();
+    }
+
+    private void listarLinguagens() {
+        Controle controle = Controle.de(requireContext());
+        Set<String> escolhidas = controle.linguagens();
+        for (String linguagem : Controle.LINGUAGENS) {
+            Chip chip = new Chip(requireContext(), null, com.google.android.material.R.attr.chipStyle);
+            chip.setId(View.generateViewId());
+            chip.setText(linguagem);
+            chip.setCheckable(true);
+            chip.setChecked(escolhidas.contains(linguagem));
+            vista.linguagens.addView(chip);
+        }
+        vista.linguagens.setOnCheckedStateChangeListener((grupo, ids) -> {
+            Set<String> novas = new LinkedHashSet<>();
+            for (int id : ids) novas.add(((Chip) grupo.findViewById(id)).getText().toString());
+            if (!novas.isEmpty()) controle.salvarLinguagens(novas);
+        });
     }
 
     @Override public void onResume() {

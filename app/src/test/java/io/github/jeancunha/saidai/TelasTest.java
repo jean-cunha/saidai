@@ -1,18 +1,24 @@
 package io.github.jeancunha.saidai;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
 import android.app.AppOpsManager;
 import android.app.Application;
+import android.app.Notification;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.os.Looper;
 import android.os.Process;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.CompoundButton;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.test.core.app.ApplicationProvider;
@@ -35,12 +41,16 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.util.List;
 import java.util.Map;
 
+import io.github.jeancunha.saidai.dados.Arquivos;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.monitor.Avisos;
 import io.github.jeancunha.saidai.nucleo.Estado;
 import io.github.jeancunha.saidai.nucleo.Foguinho;
 import io.github.jeancunha.saidai.nucleo.Momento;
+import io.github.jeancunha.saidai.nucleo.Problema;
 import io.github.jeancunha.saidai.tela.BloqueioActivity;
 import io.github.jeancunha.saidai.tela.DesafioActivity;
 import io.github.jeancunha.saidai.tela.EscolherAppActivity;
@@ -113,6 +123,8 @@ public class TelasTest {
         BottomNavigationView abas = tela.findViewById(R.id.navegacao);
         abas.setSelectedItemId(R.id.aba_momentos);
         fotografar(tela, "momentos" + sufixo);
+        abas.setSelectedItemId(R.id.aba_sites);
+        fotografar(tela, "sites" + sufixo);
         abas.setSelectedItemId(R.id.aba_ajustes);
         fotografar(tela, "ajustes" + sufixo);
     }
@@ -166,6 +178,98 @@ public class TelasTest {
         }
         assertTrue(tela.isFinishing());
         assertTrue(Controle.de(app).quadro(TIKTOK, System.currentTimeMillis()).decisao.permitido);
+    }
+
+    private static Problema problemaAtual(DesafioActivity tela) {
+        String codigo = ((TextView) tela.findViewById(R.id.codigo)).getText().toString();
+        String enunciado = ((TextView) tela.findViewById(R.id.enunciado)).getText().toString();
+        for (Problema p : Arquivos.problemas(tela)) {
+            if (p.codigo.equals(codigo) && (p.saida == null || enunciado.contains(p.saida))) return p;
+        }
+        throw new AssertionError("Problema fora do banco: " + codigo);
+    }
+
+    private static void responder(DesafioActivity tela, Problema p, boolean certo) {
+        if (p.multiplaEscolha()) {
+            ViewGroup opcoes = tela.findViewById(R.id.alternativas);
+            for (int i = 0; i < opcoes.getChildCount(); i++) {
+                TextView opcao = (TextView) opcoes.getChildAt(i);
+                if (opcao.getText().toString().equals(p.resposta) == certo) {
+                    opcao.performClick();
+                    return;
+                }
+            }
+        }
+        ((TextView) tela.findViewById(R.id.saida)).setText(certo ? p.resposta : "nunca");
+        tela.findViewById(R.id.responder).performClick();
+    }
+
+    @Test public void programarLiberaOAppEErrarFazEsperar() throws IOException {
+        DesafioActivity tela = abrir(DesafioActivity.class, com("pacote", TIKTOK));
+        tela.findViewById(R.id.programar).performClick();
+        fotografar(tela, "programar");
+        responder(tela, problemaAtual(tela), false);
+        assertFalse(tela.findViewById(R.id.proximo).isEnabled());
+        fotografar(tela, "programar-errou");
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(11));
+        assertTrue(tela.findViewById(R.id.proximo).isEnabled());
+        tela.findViewById(R.id.proximo).performClick();
+        for (int i = 0; i < 2; i++) {
+            assertFalse(tela.isFinishing());
+            responder(tela, problemaAtual(tela), true);
+            if (i == 0) fotografar(tela, "programar-acertou");
+            tela.findViewById(R.id.proximo).performClick();
+        }
+        assertTrue(tela.isFinishing());
+        assertTrue(Controle.de(app).quadro(TIKTOK, System.currentTimeMillis()).decisao.permitido);
+    }
+
+    @Test public void alternativasCabemNaTela() throws IOException {
+        // Força um problema de múltipla escolha para conferir o visual.
+        for (int volta = 0; volta < 60; volta++) {
+            DesafioActivity tela = abrir(DesafioActivity.class, com("pacote", TIKTOK));
+            tela.findViewById(R.id.programar).performClick();
+            if (problemaAtual(tela).multiplaEscolha()) {
+                fotografar(tela, "programar-alternativas");
+                return;
+            }
+        }
+        throw new AssertionError("Nenhuma múltipla escolha em 60 sorteios");
+    }
+
+    @Test public void sitesComListaEFiltroParado() throws IOException {
+        PrincipalActivity tela = abrir(PrincipalActivity.class, new Intent());
+        ((BottomNavigationView) tela.findViewById(R.id.navegacao)).setSelectedItemId(R.id.aba_sites);
+        shadowOf(Looper.getMainLooper()).idle();
+        ((TextView) tela.findViewById(R.id.campo)).setText("https://www.Exemplo.com/x");
+        tela.findViewById(R.id.adicionar).performClick();
+        assertEquals(List.of("exemplo.com"), Controle.de(app).sites().meus);
+        Controle.de(app).salvarSites(Controle.de(app).sites().comLigado(true));
+
+        // Afrouxar pede desafio e não muda nada antes dele.
+        ((CompoundButton) tela.findViewById(R.id.adultos)).performClick();
+        assertTrue(Controle.de(app).sites().adultos);
+        assertEquals(DesafioActivity.class.getName(),
+                shadowOf(tela).getNextStartedActivity().getComponent().getClassName());
+        fotografar(tela, "sites-parado");
+    }
+
+    @Test public void notificacaoCabeComLetraGrande() throws IOException {
+        for (float escala : new float[]{1f, 1.5f}) {
+            RuntimeEnvironment.setFontScale(escala);
+            Notification aviso = ReflectionHelpers.callStaticMethod(Avisos.class, "vigia",
+                    ReflectionHelpers.ClassParameter.from(Context.class, app),
+                    ReflectionHelpers.ClassParameter.from(String.class, "Restam 1h 05min"),
+                    ReflectionHelpers.ClassParameter.from(String.class, "de Instagram"));
+            Activity moldura = Robolectric.buildActivity(Activity.class).setup().get();
+            LinearLayout pilha = new LinearLayout(moldura);
+            pilha.setOrientation(LinearLayout.VERTICAL);
+            Notification.Builder b = Notification.Builder.recoverBuilder(app, aviso);
+            pilha.addView(b.createContentView().apply(moldura, pilha));
+            pilha.addView(b.createBigContentView().apply(moldura, pilha));
+            moldura.setContentView(pilha);
+            fotografar(moldura, "notificacao-" + (int) (escala * 10));
+        }
     }
 
     @Test public void sairDaEsperaRecomeca() throws IOException {

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textAppearance="@style/Texto.Titulo" android:text="@string/sites_titulo" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textAppearance="@style/Texto.Fraco" android:text="@string/sites_texto" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/destaque_suave" app:strokeWidth="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/ligar" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/Texto.Forte" android:text="@string/sites_ligar" android:minHeight="48dp" />
+                <TextView android:id="@+id/estado" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto" tools:text="@string/sites_ligado" />
+                <Button android:id="@+id/religar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:text="@string/sites_religar" android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/aviso" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/amarelo" app:strokeWidth="0dp" android:visibility="gone">
+            <TextView android:id="@+id/aviso_texto" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:textAppearance="@style/Texto" android:textColor="#13201A" />
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:id="@+id/opcoes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/adultos" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:textAppearance="@style/Texto.Forte" android:text="@string/sites_adultos" android:minHeight="48dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingEnd="72dp" android:textAppearance="@style/Texto.Fraco" android:text="@string/sites_adultos_texto" tools:ignore="RtlSymmetry" />
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/dos_apps" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:textAppearance="@style/Texto.Forte" android:text="@string/sites_dos_apps" android:minHeight="48dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingEnd="72dp" android:textAppearance="@style/Texto.Fraco" android:text="@string/sites_dos_apps_texto" tools:ignore="RtlSymmetry" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:textAppearance="@style/Texto.Secao" android:text="@string/sites_meus" />
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/caixa"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:hint="@string/sites_campo">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/campo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textUri" android:imeOptions="actionDone" android:maxLength="260" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <Button android:id="@+id/adicionar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/sites_adicionar" />
+            <LinearLayout android:id="@+id/lista" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:textAppearance="@style/Texto.Fraco" android:text="@string/sites_limites" />
+    </LinearLayout>
+</ScrollView>

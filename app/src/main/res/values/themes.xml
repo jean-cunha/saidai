@@ -79,6 +79,11 @@
         <item name="android:textColor">@color/tinta_fraca</item>
         <item name="android:textSize">15sp</item>
     </style>
+    <style name="Texto.Codigo">
+        <item name="fontFamily">monospace</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">14sp</item>
+    </style>
     <style name="Texto.Miudo">
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
         <item name="android:textSize">13sp</item>

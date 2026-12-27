@@ -26,10 +26,14 @@ import org.robolectric.shadows.ShadowSettings;
 import org.robolectric.shadows.ShadowUsageStatsManager;
 import org.robolectric.util.ReflectionHelpers;
 
+import java.util.List;
+
+import io.github.jeancunha.saidai.dados.Arquivos;
 import io.github.jeancunha.saidai.dados.Controle;
 import io.github.jeancunha.saidai.monitor.MonitorService;
 import io.github.jeancunha.saidai.nucleo.Decisao;
 import io.github.jeancunha.saidai.nucleo.Foguinho;
+import io.github.jeancunha.saidai.nucleo.ListaDeSites;
 import io.github.jeancunha.saidai.nucleo.Momento;
 import io.github.jeancunha.saidai.nucleo.Regra;
 import io.github.jeancunha.saidai.tela.BloqueioActivity;
@@ -107,6 +111,34 @@ public class BloqueioTest {
         assertEquals("Aula", Controle.de(app).momento("x").nome);
         assertEquals(5, Controle.de(app).momento("x").limiteMin);
         assertNull(ver(agora));
+    }
+
+    @Test public void siteDoAppSegueOBloqueioDoApp() {
+        Controle c = Controle.de(app);
+        ListaDeSites lista = Arquivos.sites(app);
+        semFoguinhoNemTeto();
+        assertFalse(c.barrarSite("www.instagram.com", lista, agora));
+        c.salvarMomento(new Momento("x", "Sempre", true, 0, 0, Momento.TODOS_OS_DIAS, 0));
+        assertTrue(c.barrarSite("www.instagram.com", lista, agora));
+        assertFalse(c.barrarSite("wikipedia.org", lista, agora));
+        c.salvarSites(c.sites().comSitesDosApps(false).comMeus(List.of("exemplo.com")));
+        assertFalse(c.barrarSite("www.instagram.com", lista, agora));
+        assertTrue(c.barrarSite("loja.exemplo.com", lista, agora));
+        assertTrue(c.barrarSite("dns.google", lista, agora));
+        reabrir();
+        assertEquals(List.of("exemplo.com"), Controle.de(app).sites().meus);
+    }
+
+    /** Quem instalou a etapa 1 tem uma configuração sem sites nem linguagens. */
+    @Test public void atualizarDaVersaoAnteriorMantemAsRegras() {
+        app.getSharedPreferences("saidai", 0).edit().putString("config",
+                "{\"regras\":[{\"pacote\":\"" + INSTAGRAM + "\",\"nome\":\"Instagram\",\"ativa\":true,"
+                        + "\"modo\":\"TETO\",\"uso\":15,\"pausa\":30,\"teto\":45}],\"momentos\":[],"
+                        + "\"foguinho\":{\"ativo\":true,\"inicio\":1430}}").commit();
+        reabrir();
+        assertEquals(45, ver(agora).regra.tetoMin);
+        assertFalse(Controle.de(app).sites().ligado);
+        assertEquals(Controle.LINGUAGENS.size(), Controle.de(app).linguagens().size());
     }
 
     @Test public void servicoAbreAPlacaQuandoOAppBloqueadoEstaNaFrente() {

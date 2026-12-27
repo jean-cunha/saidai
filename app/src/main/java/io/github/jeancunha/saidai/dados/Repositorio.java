@@ -10,8 +10,10 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.nucleo.Estado;
@@ -26,6 +28,9 @@ final class Repositorio {
     final List<Momento> momentos = new ArrayList<>();
     final Map<String, Estado> estados = new LinkedHashMap<>();
     Foguinho foguinho = new Foguinho(true, Foguinho.INICIO_PADRAO);
+    OpcoesDeSites sites = OpcoesDeSites.padrao();
+    /** Linguagens que podem aparecer nos problemas de programação. */
+    Set<String> linguagens = new LinkedHashSet<>(Controle.LINGUAGENS);
     /** Até quando o uso já foi contado. */
     long contadoAteMs;
 
@@ -74,7 +79,10 @@ final class Repositorio {
             }
             JSONObject raiz = new JSONObject().put("regras", listaRegras).put("momentos", listaMomentos)
                     .put("foguinho", new JSONObject().put("ativo", foguinho.ativo())
-                            .put("inicio", foguinho.inicioMin()));
+                            .put("inicio", foguinho.inicioMin()))
+                    .put("sites", new JSONObject().put("ligado", sites.ligado).put("adultos", sites.adultos)
+                            .put("dosApps", sites.sitesDosApps).put("meus", new JSONArray(sites.meus)))
+                    .put("linguagens", new JSONArray(linguagens));
             prefs.edit().putString("config", raiz.toString()).apply();
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -97,6 +105,21 @@ final class Repositorio {
         }
         JSONObject fogo = raiz.getJSONObject("foguinho");
         foguinho = new Foguinho(fogo.getBoolean("ativo"), fogo.getInt("inicio"));
+
+        // Quem vem da versão 0.1 ainda não tem os campos abaixo.
+        JSONObject s = raiz.optJSONObject("sites");
+        if (s != null) {
+            sites = new OpcoesDeSites(s.getBoolean("ligado"), s.getBoolean("adultos"),
+                    s.getBoolean("dosApps"), textos(s.getJSONArray("meus")));
+        }
+        JSONArray escolhidas = raiz.optJSONArray("linguagens");
+        if (escolhidas != null) linguagens = new LinkedHashSet<>(textos(escolhidas));
+    }
+
+    private static List<String> textos(JSONArray lista) throws JSONException {
+        List<String> textos = new ArrayList<>();
+        for (int i = 0; i < lista.length(); i++) textos.add(lista.getString(i));
+        return textos;
     }
 
     void salvarUso() {

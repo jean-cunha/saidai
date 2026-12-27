@@ -10,6 +10,7 @@ public final class InicioReceiver extends BroadcastReceiver {
         String acao = intent.getAction();
         if (Intent.ACTION_BOOT_COMPLETED.equals(acao) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(acao)) {
             MonitorService.ligar(contexto);
+            FiltroService.ajustar(contexto);
         }
     }
 }

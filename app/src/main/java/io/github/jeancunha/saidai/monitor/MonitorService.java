@@ -19,7 +19,6 @@ import androidx.core.content.ContextCompat;
 
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 import io.github.jeancunha.saidai.R;
@@ -93,7 +92,7 @@ public final class MonitorService extends Service {
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         int tipo = Build.VERSION.SDK_INT >= 34 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE : 0;
         ServiceCompat.startForeground(this, Avisos.ID_VIGIA,
-                Avisos.vigia(this, getString(R.string.vigia_atento)), tipo);
+                Avisos.vigia(this, getString(R.string.vigia_atento), getString(R.string.vigia_atento_texto)), tipo);
         relogio.post(batida);
         return START_STICKY;
     }
@@ -109,12 +108,13 @@ public final class MonitorService extends Service {
 
     private void conferir(long agora) {
         if (!Permissoes.essenciais(this)) {
-            escrever(getString(R.string.vigia_sem_permissao));
+            escrever(getString(R.string.vigia_sem_permissao), getString(R.string.vigia_sem_permissao_texto));
             return;
         }
         controle.sincronizar(agora);
         List<Controle.Quadro> quadros = controle.quadros(agora);
-        String texto = getString(R.string.vigia_atento);
+        String titulo = getString(R.string.vigia_atento);
+        String texto = getString(R.string.vigia_atento_texto);
         boolean barrado = false;
         for (Controle.Quadro q : quadros) {
             Decisao d = q.decisao;
@@ -124,14 +124,15 @@ public final class MonitorService extends Service {
                 barrado = true;
                 barrar(q.regra.pacote);
             } else if (d.restanteMs != Decisao.SEM_LIMITE) {
-                texto = getString(R.string.vigia_restante, q.regra.nome, Tempo.restante(d.restanteMs));
+                titulo = getString(R.string.app_livre, Tempo.restante(d.restanteMs));
+                texto = getString(R.string.vigia_app, q.regra.nome);
                 if (d.restanteMs <= AVISAR_FALTANDO_MS && avisados.add(q.regra.pacote)) {
-                    Avisos.acabando(this, texto, getString(R.string.aviso_acabando));
+                    Avisos.acabando(this, titulo, getString(R.string.aviso_acabando, q.regra.nome));
                 }
             }
         }
         if (!barrado) tentativas = 0;
-        escrever(texto);
+        escrever(titulo, texto);
     }
 
     private void barrar(String pacote) {
@@ -139,9 +140,10 @@ public final class MonitorService extends Service {
         startActivity(BloqueioActivity.abrir(this, pacote));
     }
 
-    private void escrever(String texto) {
-        if (Objects.equals(texto, textoAtual)) return;
-        textoAtual = texto;
-        Avisos.atualizarVigia(this, texto);
+    private void escrever(String titulo, String texto) {
+        String novo = titulo + texto;
+        if (novo.equals(textoAtual)) return;
+        textoAtual = novo;
+        Avisos.atualizarVigia(this, titulo, texto);
     }
 }

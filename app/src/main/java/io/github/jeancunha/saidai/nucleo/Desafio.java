@@ -25,6 +25,12 @@ public final class Desafio {
     /** 2, 4 e 8 minutos. */
     public static long esperaMs(int furos) { return (2L << furos) * Motor.MINUTO; }
 
+    /** 2, 3 e 4 problemas de programação. */
+    public static int problemas(int furos) { return furos + 2; }
+
+    /** Os problemas também ficam mais difíceis: níveis 1, 2 e 3. */
+    public static int nivel(int furos) { return Math.min(3, furos + 1); }
+
     /** 5, 10 e 15 contas. */
     public static int contas(int furos) { return 5 * (furos + 1); }
 

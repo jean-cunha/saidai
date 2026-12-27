@@ -12,6 +12,10 @@
         </LinearLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:textAppearance="@style/Texto.Secao" android:text="@string/furar_titulo" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textAppearance="@style/Texto" android:text="@string/furar_texto" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:textAppearance="@style/Texto.Secao" android:text="@string/linguagens_titulo" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textAppearance="@style/Texto" android:text="@string/linguagens_texto" />
+        <com.google.android.material.chip.ChipGroup android:id="@+id/linguagens" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            app:selectionRequired="true" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:textAppearance="@style/Texto.Secao" android:text="@string/privacidade_titulo" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textAppearance="@style/Texto" android:text="@string/privacidade_texto" />
     </LinearLayout>

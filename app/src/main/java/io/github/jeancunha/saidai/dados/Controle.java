@@ -4,6 +4,7 @@ import android.content.Context;
 
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -11,6 +12,7 @@ import io.github.jeancunha.saidai.nucleo.Decisao;
 import io.github.jeancunha.saidai.nucleo.Desafio;
 import io.github.jeancunha.saidai.nucleo.Estado;
 import io.github.jeancunha.saidai.nucleo.Foguinho;
+import io.github.jeancunha.saidai.nucleo.ListaDeSites;
 import io.github.jeancunha.saidai.nucleo.Momento;
 import io.github.jeancunha.saidai.nucleo.Motor;
 import io.github.jeancunha.saidai.nucleo.Rastreador;
@@ -18,6 +20,8 @@ import io.github.jeancunha.saidai.nucleo.Regra;
 
 /** Ponto único entre o serviço, as telas e as regras. Seguro para várias threads. */
 public final class Controle {
+
+    public static final List<String> LINGUAGENS = List.of("Java", "Python", "JavaScript", "C", "SQL");
 
     private static final long HORA = 60 * Motor.MINUTO;
     private static final long INTERVALO_DE_GRAVACAO = 10_000;
@@ -172,6 +176,38 @@ public final class Controle {
 
     public synchronized void removerMomento(String id) {
         dados.momentos.removeIf(m -> m.id.equals(id));
+        dados.salvarConfig();
+    }
+
+    public synchronized OpcoesDeSites sites() { return dados.sites; }
+
+    public synchronized void salvarSites(OpcoesDeSites opcoes) {
+        dados.sites = opcoes;
+        dados.salvarConfig();
+    }
+
+    /** O endereço deve ser barrado agora? */
+    public boolean barrarSite(String endereco, ListaDeSites lista, long agoraMs) {
+        OpcoesDeSites opcoes = sites();
+        if (ListaDeSites.dnsPorFora(endereco) || ListaDeSites.pertence(endereco, opcoes.meus)) return true;
+        if (opcoes.adultos && lista.adulto(endereco)) return true;
+        return opcoes.sitesDosApps && doAppBloqueado(endereco, agoraMs);
+    }
+
+    private synchronized boolean doAppBloqueado(String endereco, long agoraMs) {
+        for (Regra regra : dados.regras.values()) {
+            if (ListaDeSites.pertence(endereco, ListaDeSites.sitesDoApp(regra.pacote))
+                    && !montar(regra, agoraMs, false).decisao.permitido) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public synchronized Set<String> linguagens() { return new LinkedHashSet<>(dados.linguagens); }
+
+    public synchronized void salvarLinguagens(Set<String> escolhidas) {
+        dados.linguagens = new LinkedHashSet<>(escolhidas);
         dados.salvarConfig();
     }
 

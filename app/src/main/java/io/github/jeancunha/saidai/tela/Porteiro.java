@@ -15,6 +15,13 @@ final class Porteiro {
 
     static void liberar() { liberadoAte = SystemClock.elapsedRealtime() + 5 * Motor.MINUTO; }
 
+    /** Afrouxar o bloqueio de sites sempre custa um desafio, porque ele vale o tempo todo. */
+    static boolean exigir(Context c, Runnable mudanca) {
+        boolean livre = SystemClock.elapsedRealtime() < liberadoAte;
+        if (livre) mudanca.run(); else c.startActivity(DesafioActivity.paraAjustes(c));
+        return livre;
+    }
+
     /** Executa a mudança, ou abre o desafio se houver algo bloqueado. */
     static boolean pedir(Context c, Runnable mudanca) {
         boolean livre = SystemClock.elapsedRealtime() < liberadoAte

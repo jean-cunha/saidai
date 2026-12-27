@@ -2,5 +2,6 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/aba_hoje" android:icon="@drawable/ic_hoje" android:title="@string/aba_hoje" />
     <item android:id="@+id/aba_momentos" android:icon="@drawable/ic_momentos" android:title="@string/aba_momentos" />
+    <item android:id="@+id/aba_sites" android:icon="@drawable/ic_sites" android:title="@string/aba_sites" />
     <item android:id="@+id/aba_ajustes" android:icon="@drawable/ic_ajustes" android:title="@string/aba_ajustes" />
 </menu>

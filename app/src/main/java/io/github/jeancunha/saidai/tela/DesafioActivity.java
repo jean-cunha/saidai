@@ -21,7 +21,7 @@ import io.github.jeancunha.saidai.dados.Controle;
 import io.github.jeancunha.saidai.databinding.ActivityDesafioBinding;
 import io.github.jeancunha.saidai.nucleo.Desafio;
 
-/** Esperar ou fazer contas: o preço para furar um bloqueio ou mexer nas regras durante ele. */
+/** Esperar, fazer contas ou resolver problemas de programação: o preço para furar um bloqueio ou mexer nas regras durante ele. */
 public final class DesafioActivity extends BaseActivity {
 
     private static final String PACOTE = "pacote";
@@ -85,10 +85,17 @@ public final class DesafioActivity extends BaseActivity {
         vista.contas.setOnClickListener(v -> {
             abrirParte(vista.caderno);
             proximaConta();
-            // Com "Conferir" na tela, desistir deixa de ser o botão principal.
-            vista.desistir.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
-            vista.desistir.setTextColor(getColor(R.color.destaque));
+            rebaixarDesistir();
             vista.resposta.requestFocus();
+        });
+        vista.programar.setText(getString(R.string.desafio_problemas, Desafio.problemas(furos)));
+        vista.programar.setOnClickListener(v -> {
+            abrirParte(vista.editor);
+            rebaixarDesistir();
+            // O texto de cima sai para o código caber na tela.
+            vista.titulo.setVisibility(View.GONE);
+            vista.texto.setVisibility(View.GONE);
+            new CadernoDeProblemas(this, vista, furos, this::cumprir).comecar();
         });
         vista.conferir.setOnClickListener(v -> conferir());
         vista.resposta.setOnEditorActionListener((v, acao, tecla) -> {
@@ -109,6 +116,12 @@ public final class DesafioActivity extends BaseActivity {
     @Override protected void onPause() {
         relogio.removeCallbacks(batida);
         super.onPause();
+    }
+
+    /** Com "Conferir" na tela, desistir deixa de ser o botão principal. */
+    private void rebaixarDesistir() {
+        vista.desistir.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
+        vista.desistir.setTextColor(getColor(R.color.destaque));
     }
 
     private void abrirParte(View parte) {
@@ -143,6 +156,7 @@ public final class DesafioActivity extends BaseActivity {
     }
 
     private void cumprir() {
+        if (isFinishing()) return;
         if (pacote == null) {
             Porteiro.liberar();
         } else {
