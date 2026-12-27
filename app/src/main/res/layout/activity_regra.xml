@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/barra" android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:navigationIcon="@drawable/ic_voltar" app:navigationContentDescription="@string/voltar" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/ativa" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAppearance="@style/Texto.Forte" android:text="@string/regra_ativa" android:minHeight="56dp" />
+            <LinearLayout android:id="@+id/limites" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textAppearance="@style/Texto.Forte" android:text="@string/regra_como" />
+                <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/modo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" app:singleSelection="true" app:selectionRequired="true">
+                    <Button android:id="@+id/modo_ciclo" style="@style/Botao.Contorno" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/modo_ciclo" />
+                    <Button android:id="@+id/modo_teto" style="@style/Botao.Contorno" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1.3" android:text="@string/modo_teto" />
+                    <Button android:id="@+id/modo_ambos" style="@style/Botao.Contorno" android:layout_width="0dp"
+                        android:layout_height="wrap_content" android:layout_weight="1.1" android:text="@string/modo_ambos" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+                <include android:id="@+id/uso" layout="@layout/campo_minutos" />
+                <include android:id="@+id/pausa" layout="@layout/campo_minutos" />
+                <include android:id="@+id/teto" layout="@layout/campo_minutos" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+                    app:cardBackgroundColor="@color/destaque_suave" app:strokeWidth="0dp">
+                    <TextView android:id="@+id/resumo" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:textAppearance="@style/Texto" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+            <Button android:id="@+id/remover" style="@style/Botao.Texto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:layout_marginStart="-12dp" android:text="@string/parar_de_vigiar" />
+        </LinearLayout>
+    </ScrollView>
+    <Button android:id="@+id/salvar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="16dp" android:text="@string/salvar" />
+</LinearLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/cartao" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <ImageView android:id="@+id/icone" android:layout_width="44dp" android:layout_height="44dp"
+                android:importantForAccessibility="no" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/nome" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto.Fraco" tools:text="TikTok" />
+                <TextView android:id="@+id/situacao" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto.Forte" android:textSize="20sp" tools:text="Restam 12 min" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/barra" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:max="1000" app:trackThickness="8dp" app:trackCornerRadius="4dp"
+            app:trackStopIndicatorSize="0dp" />
+        <TextView android:id="@+id/regra" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textAppearance="@style/Texto.Fraco"
+            tools:text="Usa 20 min, para 1h" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

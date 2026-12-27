@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/placa" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_margin="14dp" android:padding="24dp"
+        android:background="@drawable/filete_placa">
+        <ImageView android:layout_width="104dp" android:layout_height="104dp" android:layout_marginStart="-14dp"
+            android:importantForAccessibility="no" android:src="@drawable/ic_saida" />
+        <TextView android:id="@+id/grito" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto.Titulo" android:textSize="60sp"
+            android:textColor="@color/branco" android:text="@string/bloqueio_grito" app:autoSizeTextType="uniform" android:maxLines="1" />
+        <TextView android:id="@+id/motivo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textAppearance="@style/Texto" android:textSize="20sp"
+            android:textColor="@color/branco" />
+        <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+        <TextView android:id="@+id/contagem" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:textAppearance="@style/Texto.Titulo" android:textSize="68sp"
+            android:fontFeatureSettings="tnum" android:textColor="@color/branco" android:maxLines="1" />
+        <TextView android:id="@+id/libera" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto" android:textSize="18sp" android:textColor="@color/placa_clara" />
+        <TextView android:id="@+id/foguinho" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textAppearance="@style/Texto" android:textColor="@color/branco" />
+        <Space android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1" />
+        <Button android:id="@+id/sair" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/bloqueio_sair"
+            android:textColor="@color/placa" android:textSize="20sp" android:minHeight="64dp" app:backgroundTint="@color/branco" />
+        <Button android:id="@+id/furar" style="@style/Botao.Texto" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:text="@string/bloqueio_furar" android:textColor="@color/branco" />
+        <TextView android:id="@+id/sem_furo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textAppearance="@style/Texto"
+            android:textColor="@color/placa_clara" android:text="@string/bloqueio_sem_furo" />
+    </LinearLayout>
+</ScrollView>

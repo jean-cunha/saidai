@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingVertical="12dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView android:id="@+id/nome" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto.Forte" tools:text="Acesso ao uso" />
+        <TextView android:id="@+id/texto" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto.Fraco" />
+    </LinearLayout>
+    <Button android:id="@+id/acao" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:minHeight="48dp" />
+</LinearLayout>

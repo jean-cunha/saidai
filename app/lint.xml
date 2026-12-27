@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- O corretor de texto do lint lê os textos em português como se fossem inglês. -->
+    <issue id="Typos" severity="ignore" />
+    <!-- O número de contas é sempre 5, 10 ou 15. -->
+    <issue id="PluralsCandidate" severity="ignore" />
+</lint>

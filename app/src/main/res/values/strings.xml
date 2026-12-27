@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Saidaí</string>
+    <string name="aba_hoje">Hoje</string>
+    <string name="aba_momentos">Momentos</string>
+    <string name="aba_ajustes">Ajustes</string>
+    <string name="voltar">Voltar</string>
+    <string name="salvar">Salvar</string>
+
+    <string name="momento_acordar">Ao acordar</string>
+    <string name="momento_estudo">Estudo</string>
+    <string name="momento_pausa">Pausa do dia</string>
+    <string name="momento_noite">À noite</string>
+
+    <!-- Hoje -->
+    <string name="hoje_legenda">hoje nos apps vigiados</string>
+    <string name="faltam_permissoes">O bloqueio ainda está desligado</string>
+    <string name="faltam_permissoes_texto">Falta liberar permissões para o Saidaí ver o tempo de uso e abrir a tela de bloqueio.</string>
+    <string name="liberar">Liberar agora</string>
+    <string name="apps_vigiados">Apps vigiados</string>
+    <string name="vigiar_outro">Vigiar outro app</string>
+    <string name="ultimos_dias">Últimos 7 dias</string>
+    <string name="grafico_descricao">Uso por dia, do mais antigo para hoje: %1$s</string>
+    <string name="app_livre">Restam %1$s</string>
+    <string name="app_sem_limite">Limite desligado</string>
+    <string name="app_foguinho">Foguinho liberado até %1$s</string>
+    <string name="app_extra">Tempo extra: %1$s</string>
+    <string name="app_bloqueado">Bloqueado até %1$s</string>
+    <string name="app_usado">%1$s hoje</string>
+    <string name="dois_pontos" translatable="false">%1$s: %2$s</string>
+    <string name="lista_de_dois" translatable="false">%1$s, %2$s</string>
+    <string name="regra_ciclo">%1$s de uso, %2$s de pausa</string>
+    <string name="regra_teto">Até %1$s por dia</string>
+    <string name="regra_ambos">%1$s de uso, %2$s de pausa, até %3$s por dia</string>
+
+    <!-- Regra -->
+    <string name="regra_ativa">Limitar este app</string>
+    <string name="regra_como">Como limitar</string>
+    <string name="modo_ciclo">Ciclo</string>
+    <string name="modo_teto">Teto do dia</string>
+    <string name="modo_ambos">Os dois</string>
+    <string name="uso_seguido">Uso por vez</string>
+    <string name="pausa">Bloqueio depois disso</string>
+    <string name="teto">Total por dia</string>
+    <string name="regra_resumo">Em 16h acordado, dá para usar no máximo %1$s.</string>
+    <string name="regra_resumo_alto">Em 16h acordado, ainda dá para usar %1$s. Escolha \"Os dois\" para pôr um teto.</string>
+    <string name="parar_de_vigiar">Parar de vigiar este app</string>
+
+    <!-- Momentos -->
+    <string name="momentos_titulo">Momentos</string>
+    <string name="momentos_texto">Horários com limite próprio. Valem para todos os apps vigiados.</string>
+    <string name="foguinho_titulo">Foguinho do TikTok</string>
+    <string name="foguinho_texto">TikTok liberado das %1$s às %2$s, todo dia, mesmo com o limite estourado.</string>
+    <string name="foguinho_desligado">Desligado. O TikTok segue os limites normais o dia todo.</string>
+    <string name="mudar_horario">Mudar horário</string>
+    <string name="novo_momento">Novo momento</string>
+    <string name="momento_horario">%1$s às %2$s</string>
+    <string name="momento_bloqueia">tudo bloqueado</string>
+    <string name="momento_libera">libera %1$s</string>
+    <string name="todo_dia">Todo dia</string>
+    <string name="dias_uteis">Segunda a sexta</string>
+    <string name="fim_de_semana">Sábado e domingo</string>
+    <string name="momento_nome">Nome</string>
+    <string name="momento_nome_vazio">Dê um nome ao momento</string>
+    <string name="momento_dias">Dias</string>
+    <string name="momento_sem_dia">Escolha pelo menos um dia</string>
+    <string name="comeca">Começa</string>
+    <string name="termina">Termina</string>
+    <string name="momento_limite">Tempo liberado no momento</string>
+    <string name="momento_limite_zero">Nada</string>
+    <string name="apagar_momento">Apagar momento</string>
+    <string-array name="dias_curtos">
+        <item>seg</item><item>ter</item><item>qua</item><item>qui</item><item>sex</item><item>sáb</item><item>dom</item>
+    </string-array>
+    <string-array name="dias_letras">
+        <item>S</item><item>T</item><item>Q</item><item>Q</item><item>S</item><item>S</item><item>D</item>
+    </string-array>
+
+    <!-- Ajustes -->
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="permissoes">Permissões</string>
+    <string name="perm_uso">Acesso ao uso</string>
+    <string name="perm_uso_texto">Para saber qual app está aberto e por quanto tempo.</string>
+    <string name="perm_sobrepor">Aparecer sobre outros apps</string>
+    <string name="perm_sobrepor_texto">Para abrir a tela de bloqueio na hora certa.</string>
+    <string name="perm_notificar">Notificações</string>
+    <string name="perm_notificar_texto">Para avisar quando faltarem 2 minutos.</string>
+    <string name="perm_bateria">Bateria sem restrição</string>
+    <string name="perm_bateria_texto">Para o sistema não encerrar a vigilância.</string>
+    <string name="perm_ok">Liberada</string>
+    <string name="perm_falta">Liberar</string>
+    <string name="config_restrita_titulo">A chave aparece apagada?</string>
+    <string name="config_restrita_texto">O Android trava algumas permissões de apps instalados fora da Play Store. Abra as informações do app, toque no menu ⋮ e escolha \"Permitir configurações restritas\".</string>
+    <string name="abrir_info">Abrir informações do app</string>
+    <string name="furar_titulo">Para furar o bloqueio</string>
+    <string name="furar_texto">Cada desafio libera 5 minutos. São no máximo 3 por app a cada dia: esperar 2, 4 e 8 minutos, ou resolver 5, 10 e 15 contas. Enquanto houver app bloqueado, mudar as regras também exige um desafio.</string>
+    <string name="privacidade_titulo">Seus dados</string>
+    <string name="privacidade_texto">O histórico de uso fica só neste celular. O app não tem acesso à internet.</string>
+
+    <!-- Escolher app -->
+    <string name="escolher_app">Vigiar outro app</string>
+
+    <!-- Bloqueio -->
+    <string name="bloqueio_grito">Saidaí!</string>
+    <string name="bloqueio_ciclo">Você usou %1$s de uma vez. Agora o %2$s descansa.</string>
+    <string name="bloqueio_teto">A cota de %1$s do %2$s acabou por hoje.</string>
+    <string name="bloqueio_momento">Momento \"%1$s\". O %2$s fica para depois.</string>
+    <string name="bloqueio_libera">libera às %1$s</string>
+    <string name="bloqueio_foguinho">O foguinho abre às %1$s, sem gastar sua cota.</string>
+    <string name="bloqueio_sair">Sair</string>
+    <string name="bloqueio_furar">Preciso de 5 minutos</string>
+    <string name="bloqueio_sem_furo">Os 3 desafios de hoje acabaram.</string>
+    <string name="bloqueio_liberado">%1$s liberado</string>
+    <string name="bloqueio_abrir">Abrir %1$s</string>
+
+    <!-- Desafio -->
+    <string name="desafio_titulo">Quer mesmo voltar?</string>
+    <string name="desafio_texto">Cumpra um desafio para ganhar 5 minutos de %1$s.</string>
+    <string name="desafio_ajustes_titulo">Mudar as regras agora?</string>
+    <string name="desafio_ajustes_texto">Há app bloqueado. Cumpra um desafio para mexer nas regras pelos próximos 5 minutos.</string>
+    <string name="desafio_desistir">Deixar para lá</string>
+    <string name="desafio_esperar">Esperar %1$s</string>
+    <string name="desafio_contas">Resolver %1$d contas</string>
+    <string name="desafio_esperando">Fique nesta tela. Se sair, a espera recomeça.</string>
+    <string name="desafio_progresso">Conta %1$d de %2$d</string>
+    <string name="desafio_resposta">Resposta</string>
+    <string name="desafio_conferir">Conferir</string>
+    <string name="desafio_errou">Não é isso. Tente esta outra.</string>
+
+    <!-- Notificações -->
+    <string name="canal_vigia">Vigilância ligada</string>
+    <string name="canal_acabando">Tempo acabando</string>
+    <string name="vigia_atento">Saidaí está de olho</string>
+    <string name="vigia_restante">%1$s: restam %2$s</string>
+    <string name="vigia_sem_permissao">Vigilância parada: falta permissão</string>
+    <string name="aviso_acabando">Termine o que está fazendo.</string>
+</resources>

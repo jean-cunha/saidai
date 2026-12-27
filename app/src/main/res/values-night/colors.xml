@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#0C1310</color>
+    <color name="cartao">#17211C</color>
+    <color name="tinta">#EAF2ED</color>
+    <color name="tinta_fraca">#A3B3AA</color>
+    <color name="linha">#2C3932</color>
+    <color name="destaque">#5CCB92</color>
+    <color name="sobre_destaque">#00291A</color>
+    <color name="destaque_suave">#1D3A2B</color>
+    <color name="parado">#EAF2ED</color>
+    <color name="sobre_parado">#13201A</color>
+    <color name="sobre_parado_fraca">#4B5A52</color>
+    <color name="barra_passada">#2F6B4C</color>
+</resources>

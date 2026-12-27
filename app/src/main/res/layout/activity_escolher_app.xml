@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/raiz" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/barra" android:layout_width="match_parent" android:layout_height="wrap_content" app:title="@string/escolher_app"
+        app:navigationIcon="@drawable/ic_voltar" app:navigationContentDescription="@string/voltar" />
+    <ListView android:id="@+id/lista" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@null" />
+</LinearLayout>

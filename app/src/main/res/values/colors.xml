@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Verde das placas de saída -->
+    <color name="placa">#00693E</color>
+    <color name="placa_clara">#BFE8D0</color>
+    <color name="amarelo">#F5B700</color>
+    <color name="branco">#FFFFFF</color>
+
+    <color name="fundo">#F3F6F4</color>
+    <color name="cartao">#FFFFFF</color>
+    <color name="tinta">#13201A</color>
+    <color name="tinta_fraca">#55635B</color>
+    <color name="linha">#D5DDD8</color>
+    <color name="destaque">#00693E</color>
+    <color name="sobre_destaque">#FFFFFF</color>
+    <color name="destaque_suave">#D9EEE2</color>
+    <color name="parado">#13201A</color>
+    <color name="sobre_parado">#FFFFFF</color>
+    <color name="sobre_parado_fraca">#B9C6BF</color>
+    <color name="barra_passada">#8FC5A8</color>
+</resources>

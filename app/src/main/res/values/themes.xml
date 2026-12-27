@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Tema.Saidai" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/destaque</item>
+        <item name="colorOnPrimary">@color/sobre_destaque</item>
+        <item name="colorPrimaryContainer">@color/destaque_suave</item>
+        <item name="colorOnPrimaryContainer">@color/tinta</item>
+        <item name="colorSecondary">@color/destaque</item>
+        <item name="colorOnSecondary">@color/sobre_destaque</item>
+        <item name="colorSecondaryContainer">@color/destaque_suave</item>
+        <item name="colorOnSecondaryContainer">@color/tinta</item>
+        <item name="colorTertiary">@color/destaque</item>
+        <item name="colorTertiaryContainer">@color/destaque_suave</item>
+        <item name="colorOnTertiaryContainer">@color/tinta</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="colorOnBackground">@color/tinta</item>
+        <item name="colorSurface">@color/fundo</item>
+        <item name="colorOnSurface">@color/tinta</item>
+        <item name="colorOnSurfaceVariant">@color/tinta_fraca</item>
+        <item name="colorOutline">@color/tinta_fraca</item>
+        <item name="colorOutlineVariant">@color/linha</item>
+        <item name="colorSurfaceContainer">@color/cartao</item>
+        <item name="colorSurfaceContainerLow">@color/cartao</item>
+        <item name="colorSurfaceContainerHigh">@color/cartao</item>
+        <item name="colorSurfaceContainerHighest">@color/linha</item>
+        <!-- A fonte entra pelos estilos de texto: definida aqui, ela anularia os pesos deles. -->
+        <item name="textAppearanceBodyLarge">@style/Texto</item>
+        <item name="textAppearanceBodySmall">@style/Texto.Miudo</item>
+        <item name="textAppearanceLabelMedium">@style/Texto.Miudo</item>
+        <item name="materialCardViewStyle">@style/Cartao</item>
+        <item name="materialButtonStyle">@style/Botao</item>
+        <item name="toolbarStyle">@style/Barra</item>
+    </style>
+
+    <style name="Tema.Saidai.Placa">
+        <item name="android:windowBackground">@color/placa</item>
+    </style>
+
+    <style name="Cartao" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/cartao</item>
+        <item name="strokeColor">@color/linha</item>
+        <item name="cardCornerRadius">14dp</item>
+    </style>
+
+    <style name="Botao" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <style name="Botao.Texto" parent="Widget.Material3.Button.TextButton">
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Botao.Contorno" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <style name="Barra" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/Texto.Secao</item>
+    </style>
+
+    <style name="Texto" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/overpass_regular</item>
+        <item name="android:fontFamily">@font/overpass_regular</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="Texto.Fraco">
+        <item name="android:textColor">@color/tinta_fraca</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Texto.Miudo">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="Texto.Forte">
+        <item name="fontFamily">@font/overpass_bold</item>
+        <item name="android:fontFamily">@font/overpass_bold</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+    <style name="Texto.Secao">
+        <item name="fontFamily">@font/overpass_black</item>
+        <item name="android:fontFamily">@font/overpass_black</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="Texto.Titulo">
+        <item name="fontFamily">@font/overpass_black</item>
+        <item name="android:fontFamily">@font/overpass_black</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+</resources>
