@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/guarda_descricao"
+    android:notificationTimeout="100"
+    android:packageNames="com.android.settings,com.samsung.accessibility,com.samsung.android.settings,com.samsung.android.lool,com.samsung.android.sm,com.android.packageinstaller,com.google.android.packageinstaller,com.samsung.android.packageinstaller,com.android.permissioncontroller,com.google.android.permissioncontroller,com.samsung.android.permissioncontroller,com.android.vpndialogs"
+    android:settingsActivity="io.github.jeancunha.saidai.tela.TravaActivity"
+    android:summary="@string/guarda_resumo" />

@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
 import io.github.jeancunha.saidai.databinding.ActivityRegraBinding;
 import io.github.jeancunha.saidai.nucleo.Regra;
 
@@ -32,7 +33,7 @@ public final class RegraActivity extends BaseActivity {
     @Override protected void onCreate(@Nullable Bundle salvo) {
         super.onCreate(salvo);
         Controle.Quadro quadro = Controle.de(this)
-                .quadro(getIntent().getStringExtra(PACOTE), System.currentTimeMillis());
+                .quadro(getIntent().getStringExtra(PACOTE), Hora.agora());
         if (quadro == null) {
             finish();
             return;

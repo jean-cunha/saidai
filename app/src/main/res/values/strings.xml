@@ -120,6 +120,51 @@
     <string name="privacidade_titulo">Seus dados</string>
     <string name="privacidade_texto">O histórico de uso fica só neste celular. Com o bloqueio de sites ligado, o app usa a internet apenas para repassar ao DNS da sua rede as perguntas que não foram bloqueadas. Ele não guarda os sites que você visita.</string>
 
+    <!-- Trava -->
+    <string name="trava_titulo">Trava de desinstalação</string>
+    <string name="trava_resumo_desligada">Desligada. Qualquer um pode remover o Saidaí.</string>
+    <string name="trava_resumo_ligada">Ligada.</string>
+    <string name="trava_resumo_esperando">Ligada. Destrava em %1$s.</string>
+    <string name="trava_resumo_pronta">A espera acabou. Já dá para destravar.</string>
+    <string name="trava_configurar">Configurar</string>
+    <string name="trava_abrir">Abrir</string>
+    <string name="trava_texto">Com a trava, só dá para desinstalar pelo próprio Saidaí. Ela também protege contra forçar a parada, limpar os dados e tirar as permissões.</string>
+    <string name="trava_passo_admin">1. Administrador do aparelho</string>
+    <string name="trava_passo_admin_texto">Impede a desinstalação direta. O Saidaí não ganha poder para apagar nem bloquear o celular.</string>
+    <string name="trava_passo_guarda">2. Guarda das telas de remoção</string>
+    <string name="trava_passo_guarda_texto">Em Acessibilidade, abra os apps instalados e ligue o Saidaí. Ele só enxerga as Configurações, o instalador e o aviso de VPN, e não guarda nada.</string>
+    <string name="trava_senha_rotulo">Senha (opcional)</string>
+    <string name="trava_senha_ajuda">Se você souber a senha, ela não segura muito. O ideal é outra pessoa criar e guardar.</string>
+    <string name="trava_senha_curta">Use pelo menos 4 caracteres, ou deixe vazio</string>
+    <string name="trava_saidas">Como sair</string>
+    <string name="trava_saidas_texto">• Com a senha, na hora.\n• Sem senha, pedindo aqui e esperando %1$d horas. Se houver senha e ela se perder, a espera é de %2$d horas.\n• Por fora, no modo seguro ou pelo computador.\n\nA restauração de fábrica nunca é bloqueada.</string>
+    <string name="trava_ligar">Ligar a trava</string>
+    <string name="trava_falta_passo">Faça os passos 1 e 2 primeiro</string>
+    <string name="trava_ligada">Trancado</string>
+    <string name="trava_ligada_texto">O Saidaí não pode ser desinstalado.</string>
+    <string name="trava_barrado">Esta parte das Configurações removeria o Saidaí, então a trava fechou a tela.</string>
+    <string name="trava_senha">Senha</string>
+    <string name="trava_destravar">Destravar</string>
+    <string name="trava_senha_errada">Senha errada</string>
+    <string name="trava_castigo">Muitas tentativas. Tente de novo às %1$s</string>
+    <string name="trava_pedir">Pedir para destravar em %1$d horas</string>
+    <string name="trava_pedir_texto">Depois da espera, você tem %1$d horas para destravar. Se mudar de ideia, é só cancelar.</string>
+    <string name="trava_esperando">Destrava em</string>
+    <string name="trava_cancelar">Cancelar o pedido</string>
+    <string name="trava_pronta">A espera acabou</string>
+    <string name="trava_pronta_texto">Se você não destravar até %1$s, a trava continua ligada.</string>
+    <string name="trava_manter">Continuar trancado</string>
+    <string name="trava_desinstalar">Desinstalar o Saidaí</string>
+    <string name="trava_fraca">Trava incompleta</string>
+    <string name="trava_fraca_texto">Uma proteção do Saidaí foi desligada. Toque para ligar de novo.</string>
+    <string name="trava_religar">Uma proteção foi desligada. Ligue de novo:</string>
+    <string name="guarda_resumo">Protege o Saidaí contra remoção.</string>
+    <string name="guarda_marca">fecha as telas usadas para remover o Saidaí</string>
+    <string name="guarda_descricao">Com a trava ligada, este serviço fecha as telas usadas para remover o Saidaí: desinstalar, forçar parada, limpar dados e tirar permissões.\n\nEle só enxerga as Configurações, o instalador de apps e o aviso de VPN. Não vê outros apps, não guarda nem envia o que lê.\n\nPara desligar, abra o Saidaí e destrave.</string>
+    <string name="admin_marca">não apaga nem bloqueia o celular e serve só</string>
+    <string name="admin_descricao">O Saidaí não apaga nem bloqueia o celular e serve só para impedir a própria desinstalação. Para sair, abra o Saidaí e destrave.</string>
+    <string name="admin_ao_sair">Sem isto, a trava do Saidaí deixa de funcionar.</string>
+
     <!-- Escolher app -->
     <string name="escolher_app">Vigiar outro app</string>
 

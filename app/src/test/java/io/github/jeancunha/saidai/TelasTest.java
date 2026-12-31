@@ -5,10 +5,13 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.Activity;
 import android.app.AppOpsManager;
 import android.app.Application;
 import android.app.Notification;
+import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -17,6 +20,7 @@ import android.os.Looper;
 import android.os.Process;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityManager;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -32,6 +36,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.shadows.ShadowSettings;
+import org.robolectric.shadows.ShadowSystemClock;
 import org.robolectric.util.ReflectionHelpers;
 
 import java.io.File;
@@ -46,17 +51,22 @@ import java.util.Map;
 
 import io.github.jeancunha.saidai.dados.Arquivos;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Trava;
+import io.github.jeancunha.saidai.monitor.Administrador;
 import io.github.jeancunha.saidai.monitor.Avisos;
+import io.github.jeancunha.saidai.monitor.GuardaService;
 import io.github.jeancunha.saidai.nucleo.Estado;
 import io.github.jeancunha.saidai.nucleo.Foguinho;
 import io.github.jeancunha.saidai.nucleo.Momento;
 import io.github.jeancunha.saidai.nucleo.Problema;
+import io.github.jeancunha.saidai.nucleo.Tranca;
 import io.github.jeancunha.saidai.tela.BloqueioActivity;
 import io.github.jeancunha.saidai.tela.DesafioActivity;
 import io.github.jeancunha.saidai.tela.EscolherAppActivity;
 import io.github.jeancunha.saidai.tela.MomentoActivity;
 import io.github.jeancunha.saidai.tela.PrincipalActivity;
 import io.github.jeancunha.saidai.tela.RegraActivity;
+import io.github.jeancunha.saidai.tela.TravaActivity;
 
 /** Abre cada tela com dados de exemplo e salva a imagem em app/build/telas. */
 @RunWith(RobolectricTestRunner.class)
@@ -68,7 +78,10 @@ public class TelasTest {
     private final Application app = ApplicationProvider.getApplicationContext();
 
     @Before public void preparar() {
+        // O simulador inventa uma hora da rede; aqui vale a do aparelho.
+        ShadowSystemClock.setNetworkTimeAvailable(false);
         ReflectionHelpers.setStaticField(Controle.class, "instancia", null);
+        ReflectionHelpers.setStaticField(Trava.class, "instancia", null);
         shadowOf(app.getSystemService(AppOpsManager.class)).setMode(AppOpsManager.OPSTR_GET_USAGE_STATS,
                 Process.myUid(), app.getPackageName(), AppOpsManager.MODE_ALLOWED);
         ShadowSettings.setCanDrawOverlays(true);
@@ -252,6 +265,71 @@ public class TelasTest {
         assertEquals(DesafioActivity.class.getName(),
                 shadowOf(tela).getNextStartedActivity().getComponent().getClassName());
         fotografar(tela, "sites-parado");
+    }
+
+    private void ligarProtecoes() {
+        shadowOf(app.getSystemService(DevicePolicyManager.class)).setActiveAdmin(Administrador.nome(app));
+        AccessibilityServiceInfo guarda = new AccessibilityServiceInfo();
+        ReflectionHelpers.callInstanceMethod(guarda, "setComponentName", ReflectionHelpers.ClassParameter.from(
+                ComponentName.class, new ComponentName(app, GuardaService.class)));
+        shadowOf(app.getSystemService(AccessibilityManager.class))
+                .setEnabledAccessibilityServiceList(List.of(guarda));
+    }
+
+    @Test public void travaDoInicioAoFim() throws IOException {
+        TravaActivity tela = abrir(TravaActivity.class, new Intent());
+        assertFalse(tela.findViewById(R.id.principal).isEnabled());
+        fotografar(tela, "trava-passos");
+
+        ligarProtecoes();
+        tela = abrir(TravaActivity.class, new Intent());
+        fotografar(tela, "trava-pronta-para-ligar");
+        TextView senha = tela.findViewById(R.id.senha);
+        senha.setText("abc");
+        tela.findViewById(R.id.principal).performClick();
+        assertFalse("senha curta", Trava.de(app).vigiando());
+        senha.setText("abcd");
+        tela.findViewById(R.id.principal).performClick();
+        assertTrue(Trava.de(app).vigiando());
+        assertTrue(Trava.de(app).temSenha());
+        fotografar(tela, "trava-ligada");
+
+        tela.findViewById(R.id.segunda).performClick();
+        fotografar(tela, "trava-esperando");
+
+        // A trava sobrevive ao processo morrer.
+        ReflectionHelpers.setStaticField(Trava.class, "instancia", null);
+        assertTrue(Trava.de(app).vigiando());
+        tela = abrir(TravaActivity.class, new Intent().putExtra("barrado", true));
+        fotografar(tela, "trava-barrado");
+        senha = tela.findViewById(R.id.senha);
+        senha.setText("errada");
+        tela.findViewById(R.id.principal).performClick();
+        assertTrue(Trava.de(app).vigiando());
+        senha.setText("abcd");
+        tela.findViewById(R.id.principal).performClick();
+        assertFalse(Trava.de(app).vigiando());
+        assertFalse(Administrador.ativo(app));
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
+        assertEquals(View.GONE, tela.findViewById(R.id.placa).getVisibility());
+
+        while (shadowOf(tela).getNextStartedActivity() != null) { /* limpa */ }
+        tela.findViewById(R.id.segunda).performClick();
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
+        assertEquals(Intent.ACTION_DELETE, shadowOf(tela).getNextStartedActivity().getAction());
+    }
+
+    @Test public void travaDepoisDaEspera() throws IOException {
+        ligarProtecoes();
+        Trava.de(app).ligar("");
+        Trava.de(app).pedir();
+        Object tranca = ReflectionHelpers.getField(Trava.de(app), "tranca");
+        ReflectionHelpers.setField(tranca, "pedidoEm", System.currentTimeMillis() - 25 * 60 * MIN);
+        assertFalse(Trava.de(app).vigiando());
+        TravaActivity tela = abrir(TravaActivity.class, new Intent());
+        fotografar(tela, "trava-espera-acabou");
+        tela.findViewById(R.id.principal).performClick();
+        assertEquals(Tranca.Situacao.DESLIGADA, Trava.de(app).situacao());
     }
 
     @Test public void notificacaoCabeComLetraGrande() throws IOException {

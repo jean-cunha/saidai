@@ -10,6 +10,14 @@
             <Button android:id="@+id/info" style="@style/Botao.Texto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="-12dp"
                 android:text="@string/abrir_info" />
         </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/destaque_suave" app:strokeWidth="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/Texto.Forte" android:text="@string/trava_titulo" />
+                <TextView android:id="@+id/trava_resumo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textAppearance="@style/Texto" />
+                <Button android:id="@+id/trava" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:textAppearance="@style/Texto.Secao" android:text="@string/furar_titulo" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textAppearance="@style/Texto" android:text="@string/furar_texto" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:textAppearance="@style/Texto.Secao" android:text="@string/linguagens_titulo" />

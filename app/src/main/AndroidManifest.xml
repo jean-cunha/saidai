@@ -17,6 +17,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- Desinstalar a partir do próprio app, depois de destravar. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -44,6 +47,11 @@
         <activity android:name=".tela.RegraActivity" />
         <activity android:name=".tela.MomentoActivity" />
         <activity android:name=".tela.EscolherAppActivity" />
+        <activity
+            android:name=".tela.TravaActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".tela.BloqueioActivity"
             android:excludeFromRecents="true"
@@ -76,6 +84,33 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="VPN local que filtra endereços de sites no próprio aparelho" />
         </service>
+
+        <service
+            android:name=".monitor.GuardaService"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/guarda" />
+        </service>
+
+        <receiver
+            android:name=".monitor.Administrador"
+            android:description="@string/admin_descricao"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/administrador" />
+        </receiver>
 
         <receiver
             android:name=".monitor.InicioReceiver"

@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Set;
 
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
 import io.github.jeancunha.saidai.databinding.ActivityEscolherAppBinding;
 import io.github.jeancunha.saidai.databinding.ItemEscolhaBinding;
 import io.github.jeancunha.saidai.nucleo.Regra;
@@ -65,7 +66,7 @@ public final class EscolherAppActivity extends BaseActivity {
         PackageManager pm = getPackageManager();
         Set<String> pulados = new HashSet<>();
         pulados.add(getPackageName());
-        for (Controle.Quadro q : Controle.de(this).quadros(System.currentTimeMillis())) {
+        for (Controle.Quadro q : Controle.de(this).quadros(Hora.agora())) {
             pulados.add(q.regra.pacote);
         }
         List<Opcao> opcoes = new ArrayList<>();

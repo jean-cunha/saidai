@@ -44,6 +44,7 @@ import java.util.concurrent.TimeUnit;
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.dados.Arquivos;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
 import io.github.jeancunha.saidai.nucleo.ListaDeSites;
 import io.github.jeancunha.saidai.nucleo.PacoteDns;
 
@@ -192,7 +193,7 @@ public final class FiltroService extends VpnService {
                 int n = entrada.read(pacote);
                 PacoteDns pergunta = n <= 0 ? null : PacoteDns.ler(pacote, n);
                 if (pergunta == null) continue;
-                if (controle.barrarSite(pergunta.endereco, lista, System.currentTimeMillis())) {
+                if (controle.barrarSite(pergunta.endereco, lista, Hora.agora())) {
                     escrever(saida, pergunta.negar());
                 } else {
                     equipe.execute(() -> encaminhar(pergunta, saida));

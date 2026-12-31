@@ -16,6 +16,7 @@ App Android que põe limite no Instagram, no TikTok e em qualquer outro app que 
 - **Momentos.** Horários com regra própria, como ao acordar, estudo, pausa e noite. Cada um bloqueia tudo ou libera alguns minutos.
 - **Foguinho do TikTok.** Das 23h50 à 0h o TikTok abre sempre, mesmo com a cota estourada, e esse tempo não gasta cota. O horário pode ser mudado.
 - **Bloqueio de sites.** Conteúdo adulto, uma lista sua e o site do app que estiver bloqueado, em qualquer navegador. Desligar custa um desafio.
+- **Trava de desinstalação.** Só dá para remover pelo próprio app, com senha ou depois de uma espera. Veja [Trava](#trava-de-desinstalação).
 - **Furar custa caro.** Para ganhar 5 minutos é preciso esperar (2, 4 e 8 min), fazer contas (5, 10 e 15) ou resolver problemas de programação (2, 3 e 4), no máximo 3 vezes por app a cada dia. Com algo bloqueado, mudar as regras também exige um desafio.
 - **4.150 problemas de programação** em Java, Python, JavaScript, C e SQL, em 3 níveis. São variações de 181 modelos, e nenhum se repete até acabarem os do nível.
 - **Dados só no aparelho.** A internet serve apenas para repassar ao DNS da rede as perguntas que o filtro deixa passar.
@@ -25,15 +26,15 @@ App Android que põe limite no Instagram, no TikTok e em qualquer outro app que 
 | Etapa | Estado |
 | --- | --- |
 | 1. Limites, momentos, foguinho e tela de bloqueio | Pronta |
-| 2. Bloqueio de sites e problemas de programação | Pronta para teste em aparelho |
-| 3. Trava de desinstalação, com senha opcional ou espera de 24h | A fazer |
+| 2. Bloqueio de sites e problemas de programação | Pronta |
+| 3. Trava de desinstalação, com senha opcional ou espera | Pronta para teste em aparelho |
 | 4. Trava forte opcional, ativada pelo computador | A fazer |
 
 Limites conhecidos desta etapa:
 
-- Ainda dá para desinstalar, forçar a parada, limpar os dados ou tirar as permissões do app.
-- Adiantar a data do celular renova a cota.
-- O filtro de sites não funciona junto com outra VPN nem com um DNS particular fixo, e pode ser desligado pelas configurações do Android.
+- Sem a trava, dá para desinstalar, forçar a parada, limpar os dados ou tirar as permissões do app.
+- Adiantar a data não renova a cota no Android 13 ou mais novo, que sabe a hora da rede. Nos anteriores, ou sem internet desde que o celular ligou, renova.
+- O filtro de sites não funciona junto com outra VPN nem com um DNS particular fixo, e, sem a trava, pode ser desligado pelas configurações do Android.
 - Um app que fale direto com um servidor de DNS próprio, por número de IP, escapa do filtro.
 - Vídeo em janela flutuante (picture-in-picture) não conta como uso.
 
@@ -48,6 +49,26 @@ Precisa de Android 9 ou mais novo.
 
 No Brasil, desde 30 de setembro de 2026, instalar pelo APK um app sem registro no Google exige o [fluxo avançado do Android ou o ADB](https://developer.android.com/developer-verification/guides). O caminho acima usa o ADB.
 
+## Trava de desinstalação
+
+Em **Ajustes > Trava de desinstalação**, libere as duas proteções e toque em **Ligar a trava**:
+
+- **Administrador do aparelho.** O Android não desinstala administradores nem deixa forçar a parada deles. O Saidaí não pede nenhum poder: não pode apagar nem bloquear o celular.
+- **Guarda.** Um serviço de acessibilidade que fecha as telas usadas para remover o app. Ele só recebe eventos das Configurações, do instalador e do aviso de VPN ([lista](app/src/main/res/xml/guarda.xml)). Não vê outros apps e não guarda nem envia o que lê.
+
+A trava nunca prende ninguém:
+
+| Saída | Como |
+| --- | --- |
+| Com a senha | Na hora, pelo app. Depois de 5 erros, há uma pausa que dobra. |
+| Sem senha | Peça no app e espere 24 horas. |
+| Senha perdida | Peça no app e espere 72 horas. |
+| Computador | `adb shell pm clear io.github.jeancunha.saidai` zera o app. Depois, abra o Saidaí e desinstale pela mesma tela. |
+| Modo seguro | O guarda não roda. Desative o administrador nas Configurações e desinstale. |
+| Restauração de fábrica | Nunca é bloqueada. |
+
+Atenção: apps de banco e o Play Protect podem estranhar um serviço de acessibilidade instalado fora da Play Store. Com a Proteção Avançada do Android 17 ligada, o sistema não deixa usar o guarda.
+
 ## Como funciona
 
 ```
@@ -59,7 +80,7 @@ Pergunta de DNS -> FiltroService -> ListaDeSites -> "não existe" ou DNS da rede
 | --- | --- |
 | `nucleo` | As regras, em Java puro, sem Android. |
 | `dados` | Leitura dos eventos de uso e gravação em JSON. `Controle` é a porta de entrada. |
-| `monitor` | `MonitorService` confere o app aberto uma vez por segundo com a tela ligada. `FiltroService` é a VPN local que recebe só as perguntas de DNS. |
+| `monitor` | `MonitorService` confere o app aberto uma vez por segundo com a tela ligada. `FiltroService` é a VPN local que recebe só as perguntas de DNS. `GuardaService` e `Administrador` sustentam a trava. |
 | `tela` | Telas em XML com ViewBinding e Material 3. |
 
 O tempo é contado pelo horário dos eventos do Android, não por um cronômetro. Se o sistema matar o serviço, o intervalo perdido entra na conta quando ele voltar.

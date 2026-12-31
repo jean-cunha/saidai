@@ -15,6 +15,7 @@ import androidx.annotation.Nullable;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
 import io.github.jeancunha.saidai.databinding.ActivityBloqueioBinding;
 import io.github.jeancunha.saidai.nucleo.Decisao;
 import io.github.jeancunha.saidai.nucleo.Desafio;
@@ -83,7 +84,7 @@ public final class BloqueioActivity extends BaseActivity {
     }
 
     private void atualizar() {
-        long agora = System.currentTimeMillis();
+        long agora = Hora.agora();
         Controle controle = Controle.de(this);
         Controle.Quadro q = controle.quadro(pacote(), agora);
         if (q == null) {

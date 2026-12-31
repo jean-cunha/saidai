@@ -18,6 +18,7 @@ import java.util.Random;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
 import io.github.jeancunha.saidai.databinding.ActivityDesafioBinding;
 import io.github.jeancunha.saidai.nucleo.Desafio;
 
@@ -66,7 +67,7 @@ public final class DesafioActivity extends BaseActivity {
             vista.titulo.setText(R.string.desafio_ajustes_titulo);
             vista.texto.setText(R.string.desafio_ajustes_texto);
         } else {
-            Controle.Quadro q = Controle.de(this).quadro(pacote, System.currentTimeMillis());
+            Controle.Quadro q = Controle.de(this).quadro(pacote, Hora.agora());
             if (q == null || q.furos >= Desafio.MAXIMO_POR_DIA) {
                 finish();
                 return;
@@ -160,7 +161,7 @@ public final class DesafioActivity extends BaseActivity {
         if (pacote == null) {
             Porteiro.liberar();
         } else {
-            Controle.de(this).cumprirDesafio(pacote, System.currentTimeMillis());
+            Controle.de(this).cumprirDesafio(pacote, Hora.agora());
             BloqueioActivity.abrirApp(this, pacote);
         }
         finish();

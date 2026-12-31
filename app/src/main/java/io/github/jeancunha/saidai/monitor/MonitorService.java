@@ -23,6 +23,8 @@ import java.util.Set;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
+import io.github.jeancunha.saidai.dados.Trava;
 import io.github.jeancunha.saidai.nucleo.Decisao;
 import io.github.jeancunha.saidai.nucleo.Motor;
 import io.github.jeancunha.saidai.tela.BloqueioActivity;
@@ -37,18 +39,22 @@ public final class MonitorService extends Service {
     /** Se a tela de bloqueio não aparecer neste número de tentativas, volta para o início. */
     private static final int TENTATIVAS_ANTES_DE_SAIR = 3;
 
+    private static final int BATIDAS_POR_TRAVA = 10;
+
     private final Set<String> avisados = new HashSet<>();
     private HandlerThread linha;
     private Handler relogio;
     private Controle controle;
     private String textoAtual;
     private int tentativas;
+    private int batidas;
+    private boolean travaFraca;
 
     private final Runnable batida = new Runnable() {
         @Override public void run() {
             relogio.removeCallbacks(this);
             try {
-                conferir(System.currentTimeMillis());
+                conferir(Hora.agora());
             } catch (RuntimeException e) {
                 // Uma falha não pode derrubar a vigilância; a próxima batida tenta de novo.
                 Log.e(TAG, "Falha ao conferir o uso", e);
@@ -63,7 +69,7 @@ public final class MonitorService extends Service {
         @Override public void onReceive(Context c, Intent i) {
             relogio.post(batida);
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) {
-                relogio.post(() -> controle.gravar(System.currentTimeMillis()));
+                relogio.post(() -> controle.gravar(Hora.agora()));
             }
         }
     };
@@ -100,13 +106,23 @@ public final class MonitorService extends Service {
     @Override public void onDestroy() {
         unregisterReceiver(tela);
         linha.quitSafely();
-        controle.gravar(System.currentTimeMillis());
+        controle.gravar(Hora.agora());
         super.onDestroy();
     }
 
     @Nullable @Override public IBinder onBind(Intent intent) { return null; }
 
+    /** Avisa se alguém tirou uma das proteções com a trava ligada. */
+    private void conferirTrava() {
+        boolean fraca = Trava.de(this).vigiando()
+                && !(Administrador.ativo(this) && GuardaService.ligado(this) && Permissoes.essenciais(this));
+        if (fraca == travaFraca) return;
+        travaFraca = fraca;
+        if (fraca) Avisos.travaFraca(this); else Avisos.travaInteira(this);
+    }
+
     private void conferir(long agora) {
+        if (batidas++ % BATIDAS_POR_TRAVA == 0) conferirTrava();
         if (!Permissoes.essenciais(this)) {
             escrever(getString(R.string.vigia_sem_permissao), getString(R.string.vigia_sem_permissao_texto));
             return;

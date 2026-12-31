@@ -23,9 +23,11 @@ final class LeitorDeUso {
 
     LeitorDeUso(Context contexto) { uso = contexto.getSystemService(UsageStatsManager.class); }
 
+    /** Pergunta e responde na hora que vale; o Android só conhece a do aparelho. */
     List<Evento> ler(long inicioMs, long fimMs) {
         List<Evento> lidos = new ArrayList<>();
-        UsageEvents eventos = uso.queryEvents(inicioMs, fimMs);
+        long desvio = Hora.desvio();
+        UsageEvents eventos = uso.queryEvents(inicioMs - desvio, fimMs - desvio);
         if (eventos == null) return lidos;
         UsageEvents.Event e = new UsageEvents.Event();
         while (eventos.getNextEvent(e)) {
@@ -36,7 +38,7 @@ final class LeitorDeUso {
                 case TELA_APAGOU: case DESLIGOU: case LIGOU: tipo = Evento.Tipo.TELA_APAGOU; break;
                 default: continue;
             }
-            lidos.add(new Evento(e.getTimeStamp(), tipo, e.getPackageName(), e.getClassName()));
+            lidos.add(new Evento(e.getTimeStamp() + desvio, tipo, e.getPackageName(), e.getClassName()));
         }
         return lidos;
     }

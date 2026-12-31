@@ -14,13 +14,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
 import io.github.jeancunha.saidai.databinding.FragmentHojeBinding;
 import io.github.jeancunha.saidai.databinding.ItemAppBinding;
 import io.github.jeancunha.saidai.monitor.Permissoes;
@@ -70,7 +70,7 @@ public final class HojeFragment extends Fragment {
     }
 
     private void atualizar() {
-        long agora = System.currentTimeMillis();
+        long agora = Hora.agora();
         Controle controle = Controle.de(requireContext());
         controle.sincronizar(agora);
         List<Controle.Quadro> quadros = controle.quadros(agora);
@@ -81,7 +81,7 @@ public final class HojeFragment extends Fragment {
         }
         vista.total.setText(Tempo.usado(total));
         vista.aviso.setVisibility(Permissoes.essenciais(requireContext()) ? View.GONE : View.VISIBLE);
-        vista.semana.mostrar(controle.ultimosDias(DIAS, LocalDate.now().toEpochDay()));
+        vista.semana.mostrar(controle.ultimosDias(DIAS, Hora.hoje().toEpochDay()));
     }
 
     private ItemAppBinding criar(Regra regra) {
@@ -128,7 +128,7 @@ public final class HojeFragment extends Fragment {
 
     private String situacao(Controle.Quadro q) {
         Decisao d = q.decisao;
-        long agora = System.currentTimeMillis();
+        long agora = Hora.agora();
         if (!d.permitido) return getString(R.string.app_bloqueado, Tempo.hora(d.liberaEmMs));
         switch (d.motivo) {
             case FOGUINHO: return getString(R.string.app_foguinho, Tempo.hora(agora + d.restanteMs));

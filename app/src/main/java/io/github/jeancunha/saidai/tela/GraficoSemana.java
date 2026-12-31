@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.Arrays;
 
 import io.github.jeancunha.saidai.R;
+import io.github.jeancunha.saidai.dados.Hora;
 
 /** Uma barra por dia, com o tempo escrito em cima. Hoje aparece em destaque. */
 public final class GraficoSemana extends View {
@@ -65,7 +66,7 @@ public final class GraficoSemana extends View {
     }
 
     private String nome(int i) {
-        LocalDate dia = LocalDate.now().minusDays(dias.length - 1L - i);
+        LocalDate dia = Hora.hoje().minusDays(dias.length - 1L - i);
         return nomes[dia.getDayOfWeek().getValue() - 1];
     }
 

@@ -23,9 +23,12 @@ import java.util.Set;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.dados.Controle;
+import io.github.jeancunha.saidai.dados.Hora;
+import io.github.jeancunha.saidai.dados.Trava;
 import io.github.jeancunha.saidai.databinding.FragmentAjustesBinding;
 import io.github.jeancunha.saidai.databinding.ItemPermissaoBinding;
 import io.github.jeancunha.saidai.monitor.Permissoes;
+import io.github.jeancunha.saidai.nucleo.Tranca;
 
 /** Permissões e explicação de como o app funciona. */
 public final class AjustesFragment extends Fragment {
@@ -43,6 +46,7 @@ public final class AjustesFragment extends Fragment {
         vista.info.setOnClickListener(v -> startActivity(new Intent(
                 Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 Uri.fromParts("package", requireContext().getPackageName(), null))));
+        vista.trava.setOnClickListener(v -> startActivity(new Intent(requireContext(), TravaActivity.class)));
         listarLinguagens();
         return vista.getRoot();
     }
@@ -77,12 +81,23 @@ public final class AjustesFragment extends Fragment {
 
     private void atualizar() {
         if (vista == null) return;
+        mostrarTrava();
         vista.permissoes.removeAllViews();
         linha(Permissoes.USO, R.string.perm_uso, R.string.perm_uso_texto);
         linha(Permissoes.SOBREPOR, R.string.perm_sobrepor, R.string.perm_sobrepor_texto);
         linha(Permissoes.NOTIFICAR, R.string.perm_notificar, R.string.perm_notificar_texto);
         linha(Permissoes.BATERIA, R.string.perm_bateria, R.string.perm_bateria_texto);
         vista.restrita.setVisibility(Permissoes.essenciais(requireContext()) ? View.GONE : View.VISIBLE);
+    }
+
+    private void mostrarTrava() {
+        Trava trava = Trava.de(requireContext());
+        Tranca.Situacao s = trava.situacao();
+        vista.travaResumo.setText(s == Tranca.Situacao.DESLIGADA ? getString(R.string.trava_resumo_desligada)
+                : s == Tranca.Situacao.LIGADA ? getString(R.string.trava_resumo_ligada)
+                : s == Tranca.Situacao.PRONTA ? getString(R.string.trava_resumo_pronta)
+                : getString(R.string.trava_resumo_esperando, Tempo.restante(trava.prontaEm() - Hora.agora())));
+        vista.trava.setText(s == Tranca.Situacao.DESLIGADA ? R.string.trava_configurar : R.string.trava_abrir);
     }
 
     private void linha(Permissoes permissao, int nome, int texto) {

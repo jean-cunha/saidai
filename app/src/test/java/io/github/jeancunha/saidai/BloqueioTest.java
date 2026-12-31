@@ -23,6 +23,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowSettings;
+import org.robolectric.shadows.ShadowSystemClock;
 import org.robolectric.shadows.ShadowUsageStatsManager;
 import org.robolectric.util.ReflectionHelpers;
 
@@ -50,6 +51,8 @@ public class BloqueioTest {
     private ShadowUsageStatsManager uso;
 
     @Before public void preparar() {
+        // O simulador inventa uma hora da rede; aqui vale a do aparelho.
+        ShadowSystemClock.setNetworkTimeAvailable(false);
         reabrir();
         uso = shadowOf(app.getSystemService(UsageStatsManager.class));
         shadowOf(app.getSystemService(AppOpsManager.class)).setMode(

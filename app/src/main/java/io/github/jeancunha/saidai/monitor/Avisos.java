@@ -15,6 +15,7 @@ import androidx.core.app.NotificationManagerCompat;
 
 import io.github.jeancunha.saidai.R;
 import io.github.jeancunha.saidai.tela.PrincipalActivity;
+import io.github.jeancunha.saidai.tela.TravaActivity;
 
 /** Notificações do Saidaí. */
 public final class Avisos {
@@ -22,6 +23,7 @@ public final class Avisos {
     static final int ID_VIGIA = 1;
     private static final int ID_ACABANDO = 2;
     private static final int ID_FILTRO = 3;
+    private static final int ID_TRAVA = 4;
     private static final String CANAL_VIGIA = "vigia";
     private static final String CANAL_ACABANDO = "acabando";
 
@@ -62,6 +64,15 @@ public final class Avisos {
     }
 
     static void filtroVoltou(Context c) { NotificationManagerCompat.from(c).cancel(ID_FILTRO); }
+
+    static void travaFraca(Context c) {
+        PendingIntent abrir = PendingIntent.getActivity(c, 1,
+                new Intent(c, TravaActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        mostrar(c, ID_TRAVA, base(c, CANAL_ACABANDO, c.getString(R.string.trava_fraca),
+                c.getString(R.string.trava_fraca_texto)).setContentIntent(abrir).build());
+    }
+
+    static void travaInteira(Context c) { NotificationManagerCompat.from(c).cancel(ID_TRAVA); }
 
     private static NotificationCompat.Builder base(Context c, String canal, String titulo, String texto) {
         PendingIntent abrir = PendingIntent.getActivity(c, 0,
