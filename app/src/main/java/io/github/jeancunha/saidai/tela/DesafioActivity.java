@@ -89,7 +89,8 @@ public final class DesafioActivity extends BaseActivity {
             rebaixarDesistir();
             vista.resposta.requestFocus();
         });
-        vista.programar.setText(getString(R.string.desafio_problemas, Desafio.problemas(furos)));
+        vista.programar.setText(getString(R.string.desafio_problemas,
+                Desafio.problemas(furos), Descricao.linguagens(this, Controle.de(this).linguagens())));
         vista.programar.setOnClickListener(v -> {
             abrirParte(vista.editor);
             rebaixarDesistir();

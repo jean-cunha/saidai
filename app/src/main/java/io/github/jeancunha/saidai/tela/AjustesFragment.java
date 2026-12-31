@@ -55,10 +55,9 @@ public final class AjustesFragment extends Fragment {
         Controle controle = Controle.de(requireContext());
         Set<String> escolhidas = controle.linguagens();
         for (String linguagem : Controle.LINGUAGENS) {
-            Chip chip = new Chip(requireContext(), null, com.google.android.material.R.attr.chipStyle);
+            Chip chip = (Chip) getLayoutInflater().inflate(R.layout.item_linguagem, vista.linguagens, false);
             chip.setId(View.generateViewId());
             chip.setText(linguagem);
-            chip.setCheckable(true);
             chip.setChecked(escolhidas.contains(linguagem));
             vista.linguagens.addView(chip);
         }
@@ -66,7 +65,9 @@ public final class AjustesFragment extends Fragment {
             Set<String> novas = new LinkedHashSet<>();
             for (int id : ids) novas.add(((Chip) grupo.findViewById(id)).getText().toString());
             if (!novas.isEmpty()) controle.salvarLinguagens(novas);
+            resumirLinguagens();
         });
+        resumirLinguagens();
     }
 
     @Override public void onResume() {
@@ -88,6 +89,11 @@ public final class AjustesFragment extends Fragment {
         linha(Permissoes.NOTIFICAR, R.string.perm_notificar, R.string.perm_notificar_texto);
         linha(Permissoes.BATERIA, R.string.perm_bateria, R.string.perm_bateria_texto);
         vista.restrita.setVisibility(Permissoes.essenciais(requireContext()) ? View.GONE : View.VISIBLE);
+    }
+
+    private void resumirLinguagens() {
+        vista.linguagensResumo.setText(getString(R.string.linguagens_resumo,
+                Descricao.linguagens(requireContext(), Controle.de(requireContext()).linguagens())));
     }
 
     private void mostrarTrava() {

@@ -28,6 +28,7 @@ import org.robolectric.shadows.ShadowUsageStatsManager;
 import org.robolectric.util.ReflectionHelpers;
 
 import java.util.List;
+import java.util.Set;
 
 import io.github.jeancunha.saidai.dados.Arquivos;
 import io.github.jeancunha.saidai.dados.Controle;
@@ -141,7 +142,19 @@ public class BloqueioTest {
         reabrir();
         assertEquals(45, ver(agora).regra.tetoMin);
         assertFalse(Controle.de(app).sites().ligado);
-        assertEquals(Controle.LINGUAGENS.size(), Controle.de(app).linguagens().size());
+        assertEquals(Set.of("Java"), Controle.de(app).linguagens());
+    }
+
+    /** Na 0.3.0, quem tocou em Java para escolher acabou tirando o Java. */
+    @Test public void escolhaTrocadaDaVersaoAnteriorVoltaParaJava() {
+        app.getSharedPreferences("saidai", 0).edit().putString("config", "{\"regras\":[],\"momentos\":[],"
+                + "\"foguinho\":{\"ativo\":true,\"inicio\":1430},"
+                + "\"linguagens\":[\"Python\",\"JavaScript\",\"C\",\"SQL\"]}").commit();
+        reabrir();
+        assertEquals(Set.of("Java"), Controle.de(app).linguagens());
+        Controle.de(app).salvarLinguagens(Set.of("SQL"));
+        reabrir();
+        assertEquals(Set.of("SQL"), Controle.de(app).linguagens());
     }
 
     @Test public void servicoAbreAPlacaQuandoOAppBloqueadoEstaNaFrente() {

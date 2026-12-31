@@ -23,10 +23,12 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.test.core.app.ApplicationProvider;
 
+import com.google.android.material.chip.Chip;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import org.junit.Before;
@@ -59,6 +61,7 @@ import io.github.jeancunha.saidai.nucleo.Estado;
 import io.github.jeancunha.saidai.nucleo.Foguinho;
 import io.github.jeancunha.saidai.nucleo.Momento;
 import io.github.jeancunha.saidai.nucleo.Problema;
+import io.github.jeancunha.saidai.nucleo.Sorteio;
 import io.github.jeancunha.saidai.nucleo.Tranca;
 import io.github.jeancunha.saidai.tela.BloqueioActivity;
 import io.github.jeancunha.saidai.tela.DesafioActivity;
@@ -235,6 +238,30 @@ public class TelasTest {
         }
         assertTrue(tela.isFinishing());
         assertTrue(Controle.de(app).quadro(TIKTOK, System.currentTimeMillis()).decisao.permitido);
+    }
+
+    @Test public void soCaiALinguagemMarcada() throws IOException {
+        PrincipalActivity tela = abrir(PrincipalActivity.class, new Intent());
+        ((BottomNavigationView) tela.findViewById(R.id.navegacao)).setSelectedItemId(R.id.aba_ajustes);
+        shadowOf(Looper.getMainLooper()).idle();
+        ViewGroup chips = tela.findViewById(R.id.linguagens);
+        assertTrue(((Chip) chips.getChildAt(0)).isChecked());
+        assertFalse(((Chip) chips.getChildAt(1)).isChecked());
+        ScrollView rolagem = (ScrollView) chips.getParent().getParent();
+        rolagem.scrollTo(0, chips.getTop() - 300);
+        fotografar(tela, "linguagens-java");
+        chips.getChildAt(0).performClick();
+        assertTrue("a última marcada não pode sair", ((Chip) chips.getChildAt(0)).isChecked());
+
+        Sorteio sorteio = Arquivos.sorteio(app, Arquivos.problemas(app));
+        for (int nivel = 1; nivel <= 3; nivel++) {
+            for (int i = 0; i < 300; i++) {
+                assertEquals("Java", sorteio.proximo(Controle.de(app).linguagens(), nivel).linguagem);
+            }
+        }
+        chips.getChildAt(4).performClick();
+        assertEquals(java.util.Set.of("Java", "SQL"), Controle.de(app).linguagens());
+        fotografar(tela, "linguagens-duas");
     }
 
     @Test public void alternativasCabemNaTela() throws IOException {

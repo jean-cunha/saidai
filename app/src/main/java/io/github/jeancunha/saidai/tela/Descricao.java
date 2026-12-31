@@ -3,6 +3,7 @@ package io.github.jeancunha.saidai.tela;
 import android.content.Context;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 import io.github.jeancunha.saidai.R;
@@ -23,6 +24,13 @@ final class Descricao {
             case TETO: return c.getString(R.string.regra_teto, teto);
             default: return c.getString(R.string.regra_ambos, uso, pausa, teto);
         }
+    }
+
+    /** "Java", "Java e SQL", "Java, C e SQL". */
+    static String linguagens(Context c, Collection<String> escolhidas) {
+        List<String> nomes = new ArrayList<>(escolhidas);
+        String ultima = nomes.remove(nomes.size() - 1);
+        return nomes.isEmpty() ? ultima : c.getString(R.string.lista_final, String.join(", ", nomes), ultima);
     }
 
     static String momento(Context c, Momento m) {

@@ -99,7 +99,9 @@
 
     <!-- Ajustes -->
     <string name="linguagens_titulo">Problemas de programação</string>
-    <string name="linguagens_texto">Linguagens que podem aparecer nos desafios.</string>
+    <string name="linguagens_texto">Toque para marcar ou desmarcar. Só as marcadas caem nos desafios.</string>
+    <string name="linguagens_resumo">Vai cair: %1$s.</string>
+    <string name="lista_final">%1$s e %2$s</string>
     <string name="ajustes_titulo">Ajustes</string>
     <string name="permissoes">Permissões</string>
     <string name="perm_uso">Acesso ao uso</string>
@@ -193,7 +195,7 @@
     <string name="desafio_progresso">Conta %1$d de %2$d</string>
     <string name="desafio_resposta">Resposta</string>
     <string name="desafio_conferir">Conferir</string>
-    <string name="desafio_problemas">Resolver %1$d problemas de programação</string>
+    <string name="desafio_problemas">Resolver %1$d problemas de %2$s</string>
     <string name="problema_progresso">problema %1$d de %2$d</string>
     <string name="problema_saida">O que este código mostra?</string>
     <string name="problema_sql">O que esta consulta devolve?</string>

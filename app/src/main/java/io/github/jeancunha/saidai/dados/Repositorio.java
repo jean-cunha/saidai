@@ -24,13 +24,19 @@ import io.github.jeancunha.saidai.nucleo.Regra;
 /** Guarda regras e uso no próprio aparelho, em JSON. */
 final class Repositorio {
 
+    /**
+     * Até a 0.3.0 a chave era "linguagens" e todas vinham marcadas, então tocar em Java o tirava da
+     * lista. Com o nome novo, essas escolhas trocadas são esquecidas e todos começam só com Java.
+     */
+    private static final String LINGUAGENS = "linguagensEscolhidas";
+
     final Map<String, Regra> regras = new LinkedHashMap<>();
     final List<Momento> momentos = new ArrayList<>();
     final Map<String, Estado> estados = new LinkedHashMap<>();
     Foguinho foguinho = new Foguinho(true, Foguinho.INICIO_PADRAO);
     OpcoesDeSites sites = OpcoesDeSites.padrao();
     /** Linguagens que podem aparecer nos problemas de programação. */
-    Set<String> linguagens = new LinkedHashSet<>(Controle.LINGUAGENS);
+    Set<String> linguagens = new LinkedHashSet<>(List.of("Java"));
     /** Até quando o uso já foi contado. */
     long contadoAteMs;
 
@@ -82,7 +88,7 @@ final class Repositorio {
                             .put("inicio", foguinho.inicioMin()))
                     .put("sites", new JSONObject().put("ligado", sites.ligado).put("adultos", sites.adultos)
                             .put("dosApps", sites.sitesDosApps).put("meus", new JSONArray(sites.meus)))
-                    .put("linguagens", new JSONArray(linguagens));
+                    .put(LINGUAGENS, new JSONArray(linguagens));
             prefs.edit().putString("config", raiz.toString()).apply();
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -112,7 +118,7 @@ final class Repositorio {
             sites = new OpcoesDeSites(s.getBoolean("ligado"), s.getBoolean("adultos"),
                     s.getBoolean("dosApps"), textos(s.getJSONArray("meus")));
         }
-        JSONArray escolhidas = raiz.optJSONArray("linguagens");
+        JSONArray escolhidas = raiz.optJSONArray(LINGUAGENS);
         if (escolhidas != null) linguagens = new LinkedHashSet<>(textos(escolhidas));
     }
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marcada: fundo verde e sinal de certo. Desmarcada: só o contorno. -->
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.Chip.Filter"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textAppearance="@style/Texto.Forte"
+    android:textColor="@color/texto_linguagem"
+    android:textSize="16sp"
+    app:checkedIconTint="@color/sobre_destaque"
+    app:chipBackgroundColor="@color/fundo_linguagem" />
